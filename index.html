@@ -163,6 +163,18 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .boton.rev{transition:opacity .95s ease,transform .95s cubic-bezier(.22,.61,.36,1),background .25s ease}
 .hero-bg{will-change:transform}
 @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.hero-bg{transform:none!important}}
+
+/* quién soy: misma descripción que en la guía */
+#quien .caja{align-items:start}
+#quien p.entradilla{font-family:var(--serif);font-size:clamp(23px,6vw,28px);line-height:1.3;color:var(--marfil);max-width:26ch}
+#quien .historia{margin-top:22px}
+#quien .historia summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-size:15px;font-weight:600;color:var(--dorado);text-decoration:underline;text-underline-offset:.22em}
+#quien .historia summary::-webkit-details-marker{display:none}
+#quien .historia summary .mas{display:inline-block;font-size:19px;transition:transform .25s ease}
+#quien .historia[open] summary .mas{transform:rotate(45deg)}
+#quien .historia p.cuerpo{margin-top:16px;font-size:17px}
+#quien .firma{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--dorado);margin:22px 0 0}
 </style>
 </head>
 <body>
@@ -248,9 +260,17 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
       <img src="img/abby.jpg" alt="Abby">
       <div>
         <p class="rotulo">Quién soy</p>
-        <h2>Soy Abby</h2>
-        <p class="cuerpo">Divulgo cómo funciona el aparato digestivo cuando el sistema nervioso lo sensibiliza, para que entiendas lo que te pasa en vez de adivinarlo.</p>
-        <p class="cuerpo">No soy clínica ni terapeuta: no diagnostico ni trato a nadie. Explico el mecanismo.</p>
+        <h2>¿Quién está detrás de este blog?</h2>
+        <p class="cuerpo entradilla">Soy Abby, y durante años mi barriga fue encogiendo mi vida sin que yo entendiera por qué.</p>
+        <details class="historia">
+          <summary>Seguir leyendo <span class="mas">+</span></summary>
+          <p class="cuerpo">Vivía con dolor y reflujo. Había noches en las que las molestias no me dejaban dormir y días en los que comer fuera dejaba de ser un placer para convertirse en una preocupación. Tenía que pensar qué habría en el menú, cómo me sentaría y qué consecuencias tendría después. Nunca sabía cómo iba a reaccionar mi cuerpo.</p>
+          <p class="cuerpo">Además, muchas personas de mi entorno me decían que era «muy rara» con la comida y con mi sistema digestivo. Me sentía observada y juzgada por tener que preguntar, evitar o pensármelo todo tanto. Llegué incluso a sentir envidia de quienes podían sentarse a comer cualquier cosa sin miedo, mientras yo veía cómo cada vez aparecían más problemas y mi mundo se hacía más pequeño.</p>
+          <p class="cuerpo">Lo más difícil no era solo el síntoma. Era sentir que nadie terminaba de comprender cuánto estaba condicionando mi vida. Era acumular consejos, probar cosas y seguir sin una explicación que me permitiera unir todas las piezas.</p>
+          <p class="cuerpo">Por eso empecé a estudiar. Necesitaba comprender qué había detrás de aquellas reacciones y cómo se relacionaban el intestino, el sistema nervioso, la inmunidad, el estrés y todo lo que ocurría alrededor. Durante años fui reuniendo piezas hasta conseguir ver un mapa donde antes solo había síntomas sueltos.</p>
+          <p class="cuerpo">Lo que cuento en este blog nace de ese recorrido. Es el mapa que me habría gustado encontrar cuando mi vida giraba alrededor de una barriga imprevisible y yo solo quería volver a vivir sin tener que pensar en ella a todas horas.</p>
+        </details>
+        <p class="firma">Abby</p>
       </div>
     </div>
   </div>
@@ -279,7 +299,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
     '#apertura .dicho,#apertura h1,#apertura .sub,#apertura .boton,#apertura .nota',
     '#blog .rotulo,#blog h2,#blog .entrada,#blog .todas',
     '#guia .guia-caja > *,#guia .guia-caja div > *',
-    '#quien .caja > img,#quien .caja div > *'
+    '#quien .caja > img,#quien .caja > div > *'
   ];
   var els=[];
   grupos.forEach(function(g){
