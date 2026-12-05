@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Qué se quita, por qué alivia, qué pasa si se alarga y cómo se empieza a plantear la vuelta.">
+<link rel="canonical" href="https://abigailpni.com/blog/dieta-fodmap-seis-semanas">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Soberanía Digestiva">
+<meta property="og:title" content="Tu dieta FODMAP caduca a las 6 semanas · Soberanía Digestiva">
+<meta property="og:description" content="Qué se quita, por qué alivia, qué pasa si se alarga y cómo se empieza a plantear la vuelta.">
+<meta property="og:url" content="https://abigailpni.com/blog/dieta-fodmap-seis-semanas">
+<title>Tu dieta FODMAP caduca a las 6 semanas · Soberanía Digestiva</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url('../fuentes/cormorant-garamond-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('../fuentes/cormorant-garamond-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('../fuentes/cormorant-garamond-600.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{
+  --petroleo:#032532; --medio:#123944; --marfil:#F4F1E9; --blanco:#FFFFFF;
+  --dorado:#B6A47A; --dorado-oscuro:#6E5B32; --gris:#94A4AC;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--marfil);color:var(--petroleo);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit}
+.in{padding-left:26px;padding-right:20px;max-width:680px;margin:0 auto}
+
+.maqueta{background:var(--dorado);color:var(--petroleo);font-size:12px;letter-spacing:.08em;padding:8px 26px;text-transform:uppercase}
+
+header{background:var(--petroleo);padding-top:26px;padding-bottom:22px}
+header .in{max-width:1040px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.marca{font-family:var(--serif);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado);text-decoration:none}
+nav{display:flex;gap:20px;font-size:14px}
+nav a{color:rgba(244,241,233,.78);text-decoration:none}
+nav a:hover{color:var(--marfil)}
+
+/* cabecera del artículo */
+.cab{background:var(--petroleo);color:var(--marfil);padding-top:46px;padding-bottom:84px}
+.cab .volver{font-size:13px;color:var(--gris);text-decoration:none}
+.cab .rotulo{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado);margin:34px 0 16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,9vw,56px);line-height:1.02;letter-spacing:-.018em;margin:0}
+.dek{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35;color:var(--dorado);margin:20px 0 0}
+.meta{font-size:13px;color:var(--gris);margin:22px 0 0}
+
+/* test arriba */
+.test{background:var(--blanco);border-radius:var(--r);padding:26px 24px 26px 26px;margin-top:0;position:relative;z-index:2}
+.test p{margin:0}
+.test .t{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.12}
+.test .d{font-size:15px;color:#3d5560;margin-top:8px;line-height:1.5}
+.boton{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;margin-top:20px;background:var(--petroleo);color:var(--marfil);
+  border-radius:var(--r);text-decoration:none;font-size:16px;font-weight:600;transition:background .25s ease}
+.boton:hover{background:var(--medio)}
+
+/* cuerpo */
+article{padding-top:54px;padding-bottom:30px}
+article p{font-size:18px;margin:0 0 20px}
+article h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,7vw,36px);line-height:1.08;letter-spacing:-.012em;margin:54px 0 16px}
+article h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado-oscuro);font-weight:600;margin:34px 0 8px}
+article ul{margin:0 0 20px;padding-left:22px}
+article li{font-size:18px;margin-bottom:10px}
+.destacado{font-family:var(--serif);font-size:clamp(26px,6.6vw,32px);line-height:1.18;color:var(--petroleo);margin:36px 0}
+.momento{background:var(--blanco);border-radius:var(--r);padding:22px 22px 8px 24px;margin:0 0 16px}
+.momento h3{margin-top:0}
+.momento ul{margin-bottom:14px}
+.momento li{font-size:17px}
+.aviso{font-size:15px;color:#3d5560;margin-top:44px}
+.fuentes{background:var(--blanco);border-radius:var(--r);padding:18px 22px;margin-top:40px;font-size:14px;color:#3d5560}
+.fuentes b{color:var(--petroleo)}
+
+.cierre{background:var(--medio);color:var(--marfil);padding-top:80px;padding-bottom:64px}
+.cierre h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:0 0 18px}
+.cierre p{font-size:17px;color:rgba(244,241,233,.82);margin:0 0 6px}
+.cierre .boton{background:var(--marfil);color:var(--petroleo)}
+.cierre .boton:hover{background:var(--blanco)}
+.cierre .otro{display:block;margin-top:22px;font-size:15px;color:rgba(244,241,233,.85);text-underline-offset:.22em}
+
+footer{background:var(--petroleo);padding-top:44px;padding-bottom:50px;font-size:14px;color:rgba(244,241,233,.7)}
+footer .enl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 20px}
+footer a{color:rgba(244,241,233,.85);text-underline-offset:.2em}
+footer p{margin:0 0 10px}
+/* transiciones suaves entre bloques de color */
+.fundido{height:170px;margin:-50px 0 -40px;position:relative;z-index:1;pointer-events:none}
+.f-pi{background:linear-gradient(180deg,#032532 0%,#0a2b37 10%,#1c3a45 20%,#37515a 30%,#586d72 40%,#7c8b8e 50%,#9fa9a9 60%,#c0c5c1 70%,#dbdcd6 80%,#edebe4 90%,#f4f1e9 100%)}
+.f-im{background:linear-gradient(180deg,#f4f1e9 0%,#eeece4 10%,#dcded8 20%,#c3c9c5 30%,#a4b0af 40%,#839596 50%,#627a7e 60%,#436168 70%,#2a4c55 80%,#183e49 90%,#123944 100%)}
+
+/* apoyos visuales */
+figure{margin:34px 0 38px;background:var(--blanco);border-radius:var(--r);padding:22px 18px 16px 20px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;line-height:1.5;color:#3d5560;margin-top:12px}
+svg text{font-family:var(--sans);fill:#032532}
+svg .t-serif{font-family:'Cormorant Garamond',Georgia,serif}
+svg .sm{font-size:14px}
+svg .mu{fill:#5a6f78}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* grano de papel, muy sutil */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .72  0 0 0 0 .62  0 0 0 0 .42  0 0 0 .9 -.28'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:220px 220px}
+
+/* dibujo de línea dorada */
+.orn{position:absolute;pointer-events:none;opacity:.34}
+.cab,.cierre{position:relative;overflow:hidden}
+.cab .in,.cierre .in{position:relative;z-index:1}
+.cab .rama{width:130px;right:-34px;top:-12px}
+.cierre .mol{width:150px;right:10px;top:24px;opacity:.28}
+@media (min-width:900px){.cab .rama{width:240px;right:8%}.cierre .mol{width:190px;right:14%}}
+
+/* imagen de cabecera, fundida con el petróleo */
+.cab-img{display:block;width:100%;height:auto;margin-top:34px;pointer-events:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="marca" href="/">Soberanía Digestiva</a>
+    <nav><a href="/#blog">Blog</a><a href="/#guia">La guía</a></nav>
+  </div>
+</header>
+
+<div class="cab"><svg class="orn rama" viewBox="0 0 230 210" aria-hidden="true"><path d="M14,196 Q70,84 160,12" fill="none" stroke="#B6A47A" stroke-width="1.1"/><g transform="translate(30.3,165.4) rotate(-112.3)"><path d="M0,0 Q20.2,-13.7 40.4,0 Q20.2,13.7 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="34.7" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(30.3,165.4) rotate(-8.3)"><path d="M0,0 Q20.2,-13.7 40.4,0 Q20.2,13.7 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="34.7" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(45.4,140.5) rotate(-109.5)"><path d="M0,0 Q18.6,-12.7 37.2,0 Q18.6,12.7 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="32.0" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(45.4,140.5) rotate(-5.5)"><path d="M0,0 Q18.6,-12.7 37.2,0 Q18.6,12.7 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="32.0" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(61.5,116.7) rotate(-106.5)"><path d="M0,0 Q17.1,-11.6 34.1,0 Q17.1,11.6 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="29.3" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(61.5,116.7) rotate(-2.5)"><path d="M0,0 Q17.1,-11.6 34.1,0 Q17.1,11.6 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="29.3" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(78.5,94.0) rotate(-103.6)"><path d="M0,0 Q15.5,-10.5 31.0,0 Q15.5,10.5 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="26.7" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(78.5,94.0) rotate(0.4)"><path d="M0,0 Q15.5,-10.5 31.0,0 Q15.5,10.5 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="26.7" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(96.5,72.5) rotate(-100.5)"><path d="M0,0 Q13.9,-9.5 27.9,0 Q13.9,9.5 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="24.0" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(96.5,72.5) rotate(3.5)"><path d="M0,0 Q13.9,-9.5 27.9,0 Q13.9,9.5 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="24.0" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(115.5,52.1) rotate(-97.4)"><path d="M0,0 Q12.4,-8.4 24.8,0 Q12.4,8.4 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="21.3" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(115.5,52.1) rotate(6.6)"><path d="M0,0 Q12.4,-8.4 24.8,0 Q12.4,8.4 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="21.3" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(135.5,32.9) rotate(-94.3)"><path d="M0,0 Q10.8,-7.4 21.6,0 Q10.8,7.4 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="0" y1="0" x2="18.6" y2="0" stroke="#B6A47A" stroke-width=".7"/></g><g transform="translate(160.0,12.0) rotate(-38.7)"><path d="M0,0 Q10,-6 20,0 Q10,6 0,0" fill="none" stroke="#B6A47A" stroke-width="1"/></g></svg>
+  <div class="in">
+    <a class="volver" href="/#blog">Volver al blog</a>
+    <p class="rotulo">Dieta FODMAP</p>
+    <h1>Tu dieta FODMAP caduca a las 6 semanas</h1>
+    <p class="dek">Qué se quita, por qué alivia, qué pasa si se alarga y cómo se empieza a plantear la vuelta.</p>
+    <p class="meta">Lectura de 5 minutos · 5 dic 2026 · También en vídeo</p>
+  </div>
+</div>
+<div class="fundido f-pi"></div>
+
+<div class="in">
+  <div class="test">
+    <p class="t">¿Qué patrón se parece más al tuyo?</p>
+    <p class="d">Un test de dos minutos, gratis. No diagnostica nada: te ayuda a ponerle nombre.</p>
+    <a class="boton" href="https://www.abigailpni.com/test">Hacer el test</a>
+  </div>
+</div>
+
+<article>
+  <div class="in">
+    <p>¿Estás haciendo la dieta FODMAP, se te está alargando y cada vez te da más miedo volver a meter alimentos? Es una dieta pensada para durar entre cuatro y seis semanas, y como máximo seis. Si se alarga, puede volverse en tu contra.</p>
+
+    <p>Y puede que estés frustrada, o enfadada desde el primer día en que viste todo lo que tenías que quitar. Es normal: es una dieta de exclusión muy dura, que te cambia la forma de cocinar, de comer fuera y hasta de mirar una receta.</p>
+
+    <h2>Qué es la dieta FODMAP</h2>
+
+    <p>Es una dieta en la que se retiran, durante un tiempo, alimentos de varias familias que fermentan mucho. Se usa cuando hay muchos síntomas digestivos, sobre todo gases, y también estreñimiento o diarrea. Donde más se ha estudiado es en el colon irritable.</p>
+
+    <figure>
+<svg viewBox="0 0 340 313" role="img" aria-labelledby="fodmap-familias-t fodmap-familias-d">
+  <title id="fodmap-familias-t">Las familias FODMAP</title>
+  <desc id="fodmap-familias-d">Fructanos, galactanos, lactosa, fructosa y dos polioles, con un ejemplo de cada una.</desc>
+  <rect x="30" y="8" width="280" height="40" rx="12" fill="#032532" stroke="none" stroke-width="0"/>
+  <text x="170" y="34" text-anchor="middle" font-weight="600" font-size="16" style="fill:#FFFFFF" class="">Lo que se retira</text>
+  <line x1="170" y1="48" x2="170" y2="62" stroke="#94A4AC" stroke-width="1.5"/>
+  <rect x="8.0" y="62" width="158.0" height="81.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="19.0" y="86.5" font-weight="600" font-size="15.5" class="">Fructanos</text>
+  <text x="19.0" y="110.0" font-size="14.5" style="fill:#3d5560" class="">Ajo, cebolla,</text>
+  <text x="19.0" y="129.5" font-size="14.5" style="fill:#3d5560" class="">trigo</text>
+  <rect x="174.0" y="62" width="158.0" height="81.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="185.0" y="86.5" font-weight="600" font-size="15.5" class="">Galactanos</text>
+  <text x="185.0" y="110.0" font-size="14.5" style="fill:#3d5560" class="">Legumbres</text>
+  <rect x="8.0" y="151.5" width="158.0" height="62.0" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="19.0" y="176.0" font-weight="600" font-size="15.5" class="">Lactosa</text>
+  <text x="19.0" y="199.5" font-size="14.5" style="fill:#3d5560" class="">Leche</text>
+  <rect x="174.0" y="151.5" width="158.0" height="62.0" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="185.0" y="176.0" font-weight="600" font-size="15.5" class="">Fructosa</text>
+  <text x="185.0" y="199.5" font-size="14.5" style="fill:#3d5560" class="">Miel, mango</text>
+  <rect x="8.0" y="221.5" width="158.0" height="81.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="19.0" y="246.0" font-weight="600" font-size="15.5" class="">Sorbitol</text>
+  <text x="19.0" y="269.5" font-size="14.5" style="fill:#3d5560" class="">Poliol: pera</text>
+  <rect x="174.0" y="221.5" width="158.0" height="81.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="185.0" y="246.0" font-weight="600" font-size="15.5" class="">Manitol</text>
+  <text x="185.0" y="269.5" font-size="14.5" style="fill:#3d5560" class="">Poliol:</text>
+  <text x="185.0" y="289.0" font-size="14.5" style="fill:#3d5560" class="">champiñones</text>
+</svg>
+      <figcaption>Las familias que se retiran, con un ejemplo de cada una.</figcaption>
+    </figure>
+
+    <p>Un detalle que cambia cómo la miras: que fermenten no los convierte en malos. Tu microbiota los necesita, y tú también. Por eso <b>solo se quitan por un tiempo</b>.</p>
+
+    <h2>Por qué te encuentras mejor</h2>
+
+    <p>Porque estás sacando del plato alimentos que generan mucha fermentación. Si hay un desequilibrio en la microbiota o un SIBO, esa fermentación puede ser excesiva. Y si además tu sistema digestivo está más sensible, la hinchazón se nota todavía más.</p>
+
+    <p>Así que sentir alivio es lo esperable. Para eso está esta dieta: para bajar los síntomas cuando aprietan.</p>
+
+    <p class="destacado">Sirve para bajar el ruido. No es una forma de comer para siempre.</p>
+
+    <h2>La fecha: de cuatro a seis semanas</h2>
+
+    <p>Es el plazo habitual, con seis como tope. Conviene tener esa fecha puesta desde el primer día, para que el alivio no se quede mandando.</p>
+
+    <figure>
+<svg viewBox="0 0 340 182" role="img" aria-labelledby="fodmap-fecha-t fodmap-fecha-d">
+  <title id="fodmap-fecha-t">La fecha de la dieta FODMAP</title>
+  <desc id="fodmap-fecha-d">Seis semanas como máximo. Entre la cuarta y la sexta toca empezar la vuelta.</desc>
+  <text x="170" y="20" text-anchor="middle" font-weight="600" font-size="16.2" class="">El calendario de la dieta</text>
+  <rect x="12" y="52" width="38" height="34" rx="6" fill="#D6E3E6" stroke="none" stroke-width="0"/>
+  <text x="31" y="74" text-anchor="middle" font-weight="600" font-size="15.1" class="">1</text>
+  <rect x="53" y="52" width="38" height="34" rx="6" fill="#D6E3E6" stroke="none" stroke-width="0"/>
+  <text x="72" y="74" text-anchor="middle" font-weight="600" font-size="15.1" class="">2</text>
+  <rect x="94" y="52" width="38" height="34" rx="6" fill="#D6E3E6" stroke="none" stroke-width="0"/>
+  <text x="113" y="74" text-anchor="middle" font-weight="600" font-size="15.1" class="">3</text>
+  <rect x="135" y="52" width="38" height="34" rx="6" fill="#B6A47A" stroke="none" stroke-width="0"/>
+  <text x="154" y="74" text-anchor="middle" font-weight="600" font-size="15.1" class="">4</text>
+  <rect x="176" y="52" width="38" height="34" rx="6" fill="#B6A47A" stroke="none" stroke-width="0"/>
+  <text x="195" y="74" text-anchor="middle" font-weight="600" font-size="15.1" class="">5</text>
+  <rect x="217" y="52" width="38" height="34" rx="6" fill="#B6A47A" stroke="none" stroke-width="0"/>
+  <text x="236" y="74" text-anchor="middle" font-weight="600" font-size="15.1" class="">6</text>
+  <rect x="260" y="52" width="72" height="34" rx="6" fill="none" stroke="#94A4AC" stroke-width="1.4"/>
+  <text x="296" y="74" text-anchor="middle" font-size="13.9" font-style="italic" style="fill:#3d5560" class="">y más</text>
+  <text x="12" y="44" font-size="13.3" font-style="italic" style="fill:#3d5560" class="">semanas</text>
+  <line x1="135" y1="96" x2="255" y2="96" stroke="#6E5B32" stroke-width="2"/>
+  <line x1="135" y1="91" x2="135" y2="101" stroke="#6E5B32" stroke-width="2"/>
+  <line x1="255" y1="91" x2="255" y2="101" stroke="#6E5B32" stroke-width="2"/>
+  <text x="195" y="118" text-anchor="middle" font-weight="600" font-size="14.5" class="">de 4 a 6: toca la vuelta</text>
+  <text x="170" y="150" text-anchor="middle" font-size="14.5" style="fill:#3d5560" class="">Sirve para bajar síntomas.</text>
+  <text x="170" y="169" text-anchor="middle" font-size="14.5" style="fill:#3d5560" class="">Alargada, puede ir en tu contra.</text>
+</svg>
+      <figcaption>La dieta tiene principio y tiene final.</figcaption>
+    </figure>
+
+    <h2>Qué pasa si se alarga</h2>
+
+    <p><b>Lo primero se nota en tu vida.</b> Ir a un restaurante, cocinar en casa o cenar donde unos amigos se convierte en un cálculo entre lo que es comer sano y lo que te sienta bien. En Navidad, más todavía.</p>
+
+    <p><b>Lo segundo pasa en tu microbiota</b>, que necesita variedad. Puede ir perdiendo tolerancia, como si desentrenaras a tu sistema digestivo para comer eso que has quitado. Y entonces se parece a una profecía que se cumple sola: cada vez te sientan mal más cosas.</p>
+
+    <figure>
+<svg viewBox="0 0 340 236" role="img" aria-labelledby="fodmap-profecia-t fodmap-profecia-d">
+  <title id="fodmap-profecia-t">La profecía que se cumple sola</title>
+  <desc id="fodmap-profecia-d">Se alarga la dieta, se tolera menos, se quitan más cosas y la dieta se alarga otra vez.</desc>
+  <circle cx="170" cy="128" r="72" fill="none" stroke="#E4DFD2" stroke-width="1"/>
+  <path d="M194.6,60.3 A72,72 0 0 1 240.9,140.5" fill="none" stroke="#032532" stroke-width="1.6"/>
+  <polygon points="240.9,140.5 246.9,132.4 238.0,130.9" fill="#032532"/>
+  <path d="M216.3,183.2 A72,72 0 0 1 123.7,183.2" fill="none" stroke="#032532" stroke-width="1.6"/>
+  <polygon points="123.7,183.2 127.7,192.4 133.5,185.5" fill="#032532"/>
+  <path d="M99.1,140.5 A72,72 0 0 1 145.4,60.3" fill="none" stroke="#032532" stroke-width="1.6"/>
+  <polygon points="145.4,60.3 135.4,59.2 138.5,67.6" fill="#032532"/>
+  <circle cx="170" cy="56" r="7" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <circle cx="232.4" cy="164" r="7" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <circle cx="107.6" cy="164" r="7" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <text x="170" y="32" text-anchor="middle" font-weight="600" class="sm">Se alarga</text>
+  <text x="246" y="160" font-weight="600" class="sm">Toleras</text>
+  <text x="246" y="179" font-weight="600" class="sm">menos</text>
+  <text x="94" y="160" text-anchor="end" font-weight="600" class="sm">Quitas</text>
+  <text x="94" y="179" text-anchor="end" font-weight="600" class="sm">más cosas</text>
+  <text x="170" y="136" text-anchor="middle" font-size="22" font-style="italic" class="t-serif">atasco</text>
+</svg>
+      <figcaption>Cómo se alimenta el atasco.</figcaption>
+    </figure>
+
+    <p>Si te sientes peor al probar algo, no significa necesariamente que ese alimento sea malo para ti.</p>
+
+    <p>Es posible que una de las situaciones en las que esta dieta más se cronifica sea con un diagnóstico de colon irritable: como es un síndrome crónico y con la dieta hay menos síntomas, es fácil ir dejándola puesta. También ocurre cuando nadie hace seguimiento y te quedas ahí, estancada.</p>
+
+    <div class="momento">
+      <h3>¿Tu forma de comer ya se parece a una FODMAP?</h3>
+      <p>Quizá nunca la has hecho a propósito. Pero mira lo que has ido retirando con los años:</p>
+      <ul>
+        <li>¿Ajo, cebolla o puerro?</li>
+        <li>¿Muchas de las frutas que antes comías?</li>
+        <li>¿Legumbres, trigo o lácteos "por si acaso"?</li>
+      </ul>
+      <p>Si has dicho que sí a varias cosas, lo que viene también te sirve.</p>
+    </div>
+
+    <h2>La vuelta: poco a poco y por grupos</h2>
+
+    <p>Es normal pensar: <i>¿cómo voy a meter algo que me sienta mal?</i> La respuesta es que se hace gradual, con poca cantidad y en proporción. Si llevas cuatro semanas sin cebolla, la vuelta no es un plato entero de cebolla cruda.</p>
+
+    <figure>
+<svg viewBox="0 0 340 460" role="img" aria-labelledby="fodmap-vuelta-t fodmap-vuelta-d">
+  <title id="fodmap-vuelta-t">La premisa de la vuelta</title>
+  <desc id="fodmap-vuelta-d">Cuatro ideas para empezar a reintroducir.</desc>
+  <line x1="24" y1="25" x2="24" y2="292.0" stroke="#E4DFD2" stroke-width="2.5"/>
+  <circle cx="24" cy="25" r="12" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="30" text-anchor="middle" font-weight="600" font-size="15.1" class="">1</text>
+  <circle cx="24" cy="120.5" r="12" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="125.5" text-anchor="middle" font-weight="600" font-size="15.1" class="">2</text>
+  <circle cx="24" cy="196.5" r="12" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="201.5" text-anchor="middle" font-weight="600" font-size="15.1" class="">3</text>
+  <circle cx="24" cy="292.0" r="12" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <text x="24" y="297.0" text-anchor="middle" font-weight="600" font-size="15.1" class="">4</text>
+  <rect x="46" y="8" width="288" height="81.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="57" y="32.5" font-weight="600" font-size="15.5" class="">Por grupos</text>
+  <text x="57" y="56.0" font-size="14.5" style="fill:#3d5560" class="">Así ves cuáles toleras mejor y</text>
+  <text x="57" y="75.5" font-size="14.5" style="fill:#3d5560" class="">cuáles no</text>
+  <rect x="46" y="103.5" width="288" height="62.0" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="57" y="128.0" font-weight="600" font-size="15.5" class="">Poca cantidad y en proporción</text>
+  <text x="57" y="151.5" font-size="14.5" style="fill:#3d5560" class="">Subiendo poco a poco</text>
+  <rect x="46" y="179.5" width="288" height="81.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="57" y="204.0" font-weight="600" font-size="15.5" class="">Síntomas leves y manejables</text>
+  <text x="57" y="227.5" font-size="14.5" style="fill:#3d5560" class="">Se puede contar con ellos, sobre</text>
+  <text x="57" y="247.0" font-size="14.5" style="fill:#3d5560" class="">todo gases</text>
+  <rect x="46" y="275.0" width="288" height="101.0" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="57" y="299.5" font-weight="600" font-size="15.5" class="">Mira la semana entera</text>
+  <text x="57" y="323.0" font-size="14.5" style="fill:#3d5560" class="">Cómo va ese grupo y qué cantidad</text>
+  <text x="57" y="342.5" font-size="14.5" style="fill:#3d5560" class="">admites hoy</text>
+  <text x="57" y="362.0" font-size="14.5" style="fill:#3d5560" class="">Dentro de un mes puede ser otra</text>
+  <rect x="8" y="390.0" width="324" height="62.0" rx="10" fill="#FBF7EC" stroke="#B6A47A" stroke-width="1.5"/>
+  <text x="19" y="414.5" font-weight="600" font-size="15.5" class="">El detalle, paso a paso</text>
+  <text x="19" y="438.0" font-size="14.5" style="fill:#3d5560" class="">La reintroducción da para otro vídeo.</text>
+</svg>
+      <figcaption>La premisa de la reintroducción.</figcaption>
+    </figure>
+
+    <p>Es posible que aparezcan síntomas, y es normal siempre que sean <b>leves y manejables</b>. Los gases son muy habituales al reintroducir y no significan necesariamente que esté pasando nada malo: pueden ser la respuesta a la vuelta de ese alimento, e ir bajando con el tiempo.</p>
+
+    <p>Si tienes ciclo menstrual, cuenta también con él: según el momento en el que estés, la cosa varía mucho.</p>
+
+    <h2>El objetivo no es el cero síntomas</h2>
+
+    <p>La idea es que puedas volver a comer la mayor cantidad de alimentos posible, con los mínimos síntomas o que sean muy manejables.</p>
+
+    <p>Cuando el sistema digestivo está muy sensibilizado, buscar el cero casi nunca es posible, y la propia frustración de perseguirlo puede perpetuar el problema. Te lo digo porque a mí me pasó durante muchos años: buscaba no tener ningún síntoma, no lo conseguía o me duraba poco, y volvía a recaer.</p>
+
+    <p>Y si ahora mismo tienes ocho o diez alimentos fuera y te da miedo meterlos, es lo normal.</p>
+
+    <h2>Cuándo hacerlo acompañada</h2>
+
+    <p>Con muchos síntomas digestivos, cuando te sientan mal demasiadas cosas o cuando llevas mucho tiempo con la dieta, hace falta un profesional actualizado.</p>
+
+    <figure>
+<svg viewBox="0 0 340 212" role="img" aria-labelledby="fodmap-tres-seis-t fodmap-tres-seis-d">
+  <title id="fodmap-tres-seis-t">Tres semanas o seis meses</title>
+  <desc id="fodmap-tres-seis-d">La situación cambia mucho según el tiempo que se lleva.</desc>
+  <line x1="24" y1="25" x2="24" y2="101.0" stroke="#E4DFD2" stroke-width="2.5"/>
+  <circle cx="24" cy="25" r="6" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <circle cx="24" cy="101.0" r="6" fill="#B6A47A" stroke="none" stroke-width="1.5"/>
+  <rect x="46" y="8" width="288" height="62.0" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="57" y="32.5" font-weight="600" font-size="15.5" class="">Si llevas tres semanas</text>
+  <text x="57" y="56.0" font-size="14.5" style="fill:#3d5560" class="">La fecha de fin sigue a la vista</text>
+  <rect x="46" y="84.0" width="288" height="120.5" rx="10" fill="none" stroke="#94A4AC" stroke-width="1.2"/>
+  <text x="57" y="108.5" font-weight="600" font-size="15.5" class="">Si llevas seis meses</text>
+  <text x="57" y="132.0" font-size="14.5" style="fill:#3d5560" class="">Puede que ya no haya fecha de fin</text>
+  <text x="57" y="151.5" font-size="14.5" style="fill:#3d5560" class="">Suele haber más miedo, evitación y</text>
+  <text x="57" y="171.0" font-size="14.5" style="fill:#3d5560" class="">control</text>
+  <text x="57" y="190.5" font-size="14.5" style="fill:#3d5560" class="">Mejor con acompañamiento</text>
+</svg>
+      <figcaption>No se vuelve igual después de tres semanas que después de seis meses.</figcaption>
+    </figure>
+
+    <p>Con los meses suele haber más miedo, más evitación y más control, y es posible que se haya favorecido la hipersensibilidad visceral, que se alimenta de la vigilancia y del miedo a la comida y al síntoma. Es normal que ese miedo aparezca si has visto que muchas cosas te sientan mal y luego estás fatal.</p>
+
+    <h2>Antes de empezar</h2>
+
+    <ul>
+      <li>Si tienes una alergia diagnosticada o una intolerancia muy marcada, esto no va contigo: no reintroduzcas nada por tu cuenta.</li>
+      <li>Si hay sangre, dolor fuerte o pérdida de peso sin buscarla, eso se mira con tu médico o médica antes que nada.</li>
+    </ul>
+
+    <h2>Para hoy</h2>
+
+    <p>Mira en qué semana estás. Si no lo sabes, o hace mucho que pasaron las seis, no es culpa tuya: lo que toca no es quitar nada más, sino preparar la vuelta.</p>
+  </div>
+</article>
+
+<div class="fundido f-im"></div>
+<div class="cierre"><svg class="orn mol" viewBox="0 0 180 150" aria-hidden="true"><polygon points="91.4,45.0 91.4,79.0 62.0,96.0 32.6,79.0 32.6,45.0 62.0,28.0" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="91.4" y1="45.0" x2="132" y2="34" stroke="#B6A47A" stroke-width="1"/><circle cx="132" cy="34" r="5" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="62.0" y1="96.0" x2="108" y2="126" stroke="#B6A47A" stroke-width="1"/><circle cx="108" cy="126" r="5" fill="none" stroke="#B6A47A" stroke-width="1"/><line x1="32.6" y1="45.0" x2="20" y2="128" stroke="#B6A47A" stroke-width="1"/><circle cx="20" cy="128" r="5" fill="none" stroke="#B6A47A" stroke-width="1"/><circle cx="91.4" cy="45.0" r="3.2" fill="#B6A47A"/><circle cx="91.4" cy="79.0" r="3.2" fill="#B6A47A"/><circle cx="62.0" cy="96.0" r="3.2" fill="#B6A47A"/><circle cx="32.6" cy="79.0" r="3.2" fill="#B6A47A"/><circle cx="32.6" cy="45.0" r="3.2" fill="#B6A47A"/><circle cx="62.0" cy="28.0" r="3.2" fill="#B6A47A"/><line x1="132" y1="34" x2="168" y2="58" stroke="#B6A47A" stroke-width="1"/><circle cx="168" cy="58" r="4" fill="none" stroke="#B6A47A" stroke-width="1"/></svg>
+  <div class="in">
+    <h2>¿Te has reconocido en lo que has leído?</h2>
+    <p>La guía «El mapa de tu sistema digestivo imprevisible» te explica el mecanismo completo, paso a paso.</p>
+    <a class="boton" href="https://abigailpni.com/guia/">Ver la guía</a>
+    <a class="otro" href="https://www.youtube.com/watch?v=Vni7TRDTH7M">Ver el vídeo donde lo explico</a>
+  </div>
+</div>
+
+<footer>
+  <div class="in" style="max-width:1040px">
+    <div class="enl">
+      <a href="https://abigailpni.com/legal/aviso-legal">Aviso legal</a>
+      <a href="https://abigailpni.com/legal/privacidad">Privacidad</a>
+      <a href="mailto:abigail@abigailpni.com">abigail@abigailpni.com</a>
+    </div>
+    <p>Esta web no usa cookies de seguimiento ni de publicidad.</p>
+    <p>Contenido educativo y de divulgación. No sustituye la consulta con un profesional sanitario.</p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "344546c74ef64c6bbb0f69acd6ef84ef"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
