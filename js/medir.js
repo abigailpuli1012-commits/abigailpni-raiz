@@ -15,6 +15,22 @@
 
     if (navigator.sendBeacon) navigator.sendBeacon(destino);
     else fetch(destino, { method: 'POST', keepalive: true });
+
+    // Si viene de un vídeo, la marca viaja con ella por los enlaces de Abby (otras entradas,
+    // la guía, el test), para saber qué vídeo acaba trayendo el correo o la compra.
+    // Sigue sin guardarse nada en el navegador: solo se añade ?v= a los enlaces.
+    if (marca) {
+      var limpia = marca.slice(0, 40);
+      var enlaces = document.querySelectorAll('a[href]');
+      for (var i = 0; i < enlaces.length; i++) {
+        var u;
+        try { u = new URL(enlaces[i].getAttribute('href'), location.href); } catch (e) { continue; }
+        if (!/^(www.)?abigailpni.com$/.test(u.hostname) || u.protocol.indexOf('http') !== 0) continue;
+        if (u.searchParams.has('v')) continue;
+        u.searchParams.set('v', limpia);
+        enlaces[i].setAttribute('href', u.href);
+      }
+    }
   } catch (e) {
     /* si falla, la página sigue funcionando igual */
   }
