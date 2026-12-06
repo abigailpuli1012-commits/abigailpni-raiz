@@ -39,6 +39,8 @@ header{background:var(--petroleo);padding-top:26px;padding-bottom:22px}
 header .in{max-width:1040px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .marca{font-family:var(--serif);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado);text-decoration:none}
 nav{display:flex;gap:20px;font-size:14px}
+nav a{white-space:nowrap}
+@media(max-width:480px){nav{gap:13px;font-size:13px}}
 nav a{color:rgba(244,241,233,.78);text-decoration:none}
 nav a:hover{color:var(--marfil)}
 
@@ -129,7 +131,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 <header>
   <div class="in">
     <a class="marca" href="/">Soberanía Digestiva</a>
-    <nav><a href="/#blog">Blog</a><a href="/#guia">La guía</a></nav>
+    <nav><a href="/#blog">Blog</a><a href="/#guia">La guía</a><a href="https://www.youtube.com/channel/UCYFF4WUtkMjpO7Ies0NKfrg">YouTube</a></nav>
   </div>
 </header>
 
@@ -375,6 +377,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
     <div class="enl">
       <a href="https://abigailpni.com/legal/aviso-legal">Aviso legal</a>
       <a href="https://abigailpni.com/legal/privacidad">Privacidad</a>
+      <a href="https://www.youtube.com/channel/UCYFF4WUtkMjpO7Ies0NKfrg">Canal de YouTube</a>
       <a href="mailto:abigail@abigailpni.com">abigail@abigailpni.com</a>
     </div>
     <p>Esta web no usa cookies de seguimiento ni de publicidad.</p>
