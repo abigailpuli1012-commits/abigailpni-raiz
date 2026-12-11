@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tu panel">
 <link rel="stylesheet" href="/panel/youtube.css">
+<link rel="stylesheet" href="/panel/blog.css">
 <style>
 :root{
   --fondo:#FDF6F7;
@@ -198,6 +199,7 @@ footer{margin:34px 0 0;font-size:12px;color:var(--tenue);line-height:1.6;text-al
 
   <nav class="vistas" id="vistas" aria-label="Secciones del panel">
     <button type="button" data-vista="guia" aria-pressed="true">💗 La guía</button>
+    <button type="button" data-vista="blog" aria-pressed="false">📝 Blog</button>
     <button type="button" data-vista="youtube" aria-pressed="false">🎬 YouTube · largos</button>
     <button type="button" data-vista="shorts" aria-pressed="false">📱 Shorts</button>
   </nav>
@@ -308,10 +310,12 @@ footer{margin:34px 0 0;font-size:12px;color:var(--tenue);line-height:1.6;text-al
 
   </div><!-- /vistaGuia -->
 
+  <div id="vistaBlog" hidden></div>
   <div id="vistaYoutube" hidden></div>
   <div id="vistaShorts" hidden></div>
   <script src="/panel/youtube.js"></script>
   <script src="/panel/shorts.js"></script>
+  <script src="/panel/blog.js"></script>
 
   <footer>
     Solo tú ves esto. Las visitas se cuentan sin cookies y sin identificar a nadie.
@@ -362,6 +366,7 @@ footer{margin:34px 0 0;font-size:12px;color:var(--tenue);line-height:1.6;text-al
 </div>
 
 <style>
+#trufa[hidden]{display:none}
 #trufa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .conejo{
   width:74px;height:74px;padding:0;border:none;cursor:pointer;background:transparent;
@@ -819,14 +824,16 @@ function mostrarVista(v){
   document.getElementById('vistaGuia').hidden = v !== 'guia';
   document.getElementById('vistaYoutube').hidden = v !== 'youtube';
   document.getElementById('vistaShorts').hidden = v !== 'shorts';
+  document.getElementById('vistaBlog').hidden = v !== 'blog';
+  document.getElementById('trufa').hidden = v === 'blog'; // Trufa aún no sabe del blog
   document.getElementById('sub').hidden = v !== 'guia';
   document.querySelectorAll('#vistas button[data-vista]').forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.vista === v ? 'true' : 'false'));
-  pintarSugerencias();
+  if(v !== 'blog') pintarSugerencias();
   document.dispatchEvent(new CustomEvent('vista-panel', { detail: v }));
   if(v === 'guia') cargar(diasActuales);
   try{ localStorage.setItem('panelVista', v); }catch{}
-  try{ history.replaceState(null, '', v === 'youtube' || v === 'shorts' ? '#' + v : location.pathname + location.search); }catch{}
+  try{ history.replaceState(null, '', v !== 'guia' ? '#' + v : location.pathname + location.search); }catch{}
 }
 
 document.getElementById('vistas').addEventListener('click', (e) => {
@@ -836,9 +843,10 @@ document.getElementById('vistas').addEventListener('click', (e) => {
 
 (function(){
   let inicial = 'guia';
-  try{ const g = localStorage.getItem('panelVista'); if(g === 'youtube' || g === 'shorts') inicial = g; }catch{}
+  try{ const g = localStorage.getItem('panelVista'); if(g === 'youtube' || g === 'shorts' || g === 'blog') inicial = g; }catch{}
   if(location.hash === '#youtube') inicial = 'youtube';
   if(location.hash === '#shorts') inicial = 'shorts';
+  if(location.hash === '#blog') inicial = 'blog';
   if(location.hash === '#guia') inicial = 'guia';
   mostrarVista(inicial);
 })();

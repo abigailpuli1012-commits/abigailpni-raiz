@@ -2,7 +2,9 @@
 // solo suma uno al contador del día para esa página y esa marca de vídeo.
 //
 // Se llama desde las páginas con:
-//   /api/visita?s=<sitio>&r=<ruta>&v=<marca>
+//   /api/visita?s=<sitio>&r=<ruta>&v=<marca>   una página abierta
+//   ... &de=<procedencia>                     además, por dónde ha entrado
+//   ... &c=<destino>                          en vez de visita, un clic
 //
 // Es una dirección pública (tiene que serlo: la llama el navegador de quien
 // visita), así que lleva tres cerrojos para que nadie pueda inflar las cifras:
@@ -11,6 +13,10 @@
 //   3. Un tope de combinaciones nuevas al día, para que nadie hinche la tabla.
 
 const SITIOS = ['web', 'test'];
+// Solo se admiten estas palabras: nunca se guarda la dirección de la que viene.
+const PROCEDENCIAS = ['directo', 'google', 'buscador', 'youtube', 'instagram', 'facebook',
+  'tiktok', 'pinterest', 'ia', 'correo', 'otra'];
+const DESTINOS = ['test', 'guia', 'video', 'canal'];
 const BOTS = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|curl|wget|python-requests/i;
 
 const CASA = /^https?:\/\/((www|test)\.)?abigailpni\.com(\/|$)/;
@@ -47,6 +53,12 @@ async function demasiadas(db, ip) {
   return !!r && r.veces > POR_MINUTO;
 }
 
+// El mismo tipo de tope diario para las tablas de clics y de entradas.
+async function llena(db, tabla, dia) {
+  const r = await db.prepare(`SELECT COUNT(*) AS n FROM ${tabla} WHERE dia = ?`).bind(dia).first();
+  return !!r && r.n >= FILAS_POR_DIA * 2;
+}
+
 async function contar(request, env) {
   const url = new URL(request.url);
   const nada = new Response(null, {
@@ -66,6 +78,22 @@ async function contar(request, env) {
   const marca = limpiar(url.searchParams.get('v'), 32);
   const dia = new Date().toISOString().slice(0, 10);
 
+  const destino = url.searchParams.get('c');
+  if (destino !== null) {
+    if (!DESTINOS.includes(destino)) return nada;
+    await db.prepare(
+      `CREATE TABLE IF NOT EXISTS clics (
+         dia TEXT NOT NULL, ruta TEXT NOT NULL, destino TEXT NOT NULL, marca TEXT NOT NULL,
+         clics INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, ruta, destino, marca))`
+    ).run();
+    if (await llena(db, 'clics', dia)) return nada;
+    await db.prepare(
+      `INSERT INTO clics (dia, ruta, destino, marca, clics) VALUES (?, ?, ?, ?, 1)
+       ON CONFLICT(dia, ruta, destino, marca) DO UPDATE SET clics = clics + 1`
+    ).bind(dia, ruta, destino, marca).run();
+    return nada;
+  }
+
   // Si la combinación es nueva y hoy ya hay demasiadas, no se admite: así nadie
   // puede llenar la tabla inventándose páginas o marcas.
   const existe = await db.prepare(
@@ -81,6 +109,20 @@ async function contar(request, env) {
     `INSERT INTO trafico (dia, sitio, ruta, marca, visitas) VALUES (?, ?, ?, ?, 1)
      ON CONFLICT(dia, sitio, ruta, marca) DO UPDATE SET visitas = visitas + 1`
   ).bind(dia, sitio, ruta, marca).run();
+
+  const de = url.searchParams.get('de');
+  if (PROCEDENCIAS.includes(de)) {
+    await db.prepare(
+      `CREATE TABLE IF NOT EXISTS entradas (
+         dia TEXT NOT NULL, ruta TEXT NOT NULL, de TEXT NOT NULL, marca TEXT NOT NULL,
+         veces INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, ruta, de, marca))`
+    ).run();
+    if (await llena(db, 'entradas', dia)) return nada;
+    await db.prepare(
+      `INSERT INTO entradas (dia, ruta, de, marca, veces) VALUES (?, ?, ?, ?, 1)
+       ON CONFLICT(dia, ruta, de, marca) DO UPDATE SET veces = veces + 1`
+    ).bind(dia, ruta, de, marca).run();
+  }
 
   return nada;
 }
