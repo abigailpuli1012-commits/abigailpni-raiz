@@ -201,7 +201,6 @@ footer{margin:34px 0 0;font-size:12px;color:var(--tenue);line-height:1.6;text-al
     <button type="button" data-vista="guia" aria-pressed="true">💗 La guía</button>
     <button type="button" data-vista="blog" aria-pressed="false">📝 Blog</button>
     <button type="button" data-vista="youtube" aria-pressed="false">🎬 YouTube · largos</button>
-    <button type="button" data-vista="shorts" aria-pressed="false">📱 Shorts</button>
   </nav>
 
   <div id="vistaGuia">
@@ -312,9 +311,7 @@ footer{margin:34px 0 0;font-size:12px;color:var(--tenue);line-height:1.6;text-al
 
   <div id="vistaBlog" hidden></div>
   <div id="vistaYoutube" hidden></div>
-  <div id="vistaShorts" hidden></div>
   <script src="/panel/youtube.js"></script>
-  <script src="/panel/shorts.js"></script>
   <script src="/panel/blog.js"></script>
 
   <footer>
@@ -419,7 +416,7 @@ footer{margin:34px 0 0;font-size:12px;color:var(--tenue);line-height:1.6;text-al
 </style>
 
 <script>
-// Qué pestaña se está viendo: la guía, YouTube (largos) o Shorts. Trufa contesta según cuál sea.
+// Qué pestaña se está viendo: la guía, el blog o YouTube (largos). Trufa contesta según cuál sea.
 let vistaActual = 'guia';
 
 const SUGERENCIAS = {
@@ -431,17 +428,9 @@ const SUGERENCIAS = {
     '¿Sale a cuenta la publicidad?',
   ],
   youtube: [
-    '¿Qué hago esta semana?',
     '¿Dónde pierdo más gente?',
     '¿Qué miniatura funciona mejor?',
     '¿Es bueno mi CTR?',
-    '¿Cuándo se actualizan los datos?',
-  ],
-  shorts: [
-    '¿Cómo van mis Shorts?',
-    '¿Cuál es mi mejor Short?',
-    '¿Qué duración funciona?',
-    '¿Qué hago esta semana?',
     '¿Cuándo se actualizan los datos?',
   ],
 };
@@ -497,7 +486,7 @@ async function preguntar(texto){
       body: JSON.stringify({
         pregunta: texto,
         vista: vistaActual,
-        panel: vistaActual === 'youtube' ? window.panelYoutube : vistaActual === 'shorts' ? window.panelShorts : undefined,
+        panel: vistaActual === 'youtube' ? window.panelYoutube : undefined,
         desde: f(new Date(Date.now() - diasActuales*86400000)),
         hasta: f(new Date()),
       })
@@ -823,7 +812,6 @@ function mostrarVista(v){
   vistaActual = v;
   document.getElementById('vistaGuia').hidden = v !== 'guia';
   document.getElementById('vistaYoutube').hidden = v !== 'youtube';
-  document.getElementById('vistaShorts').hidden = v !== 'shorts';
   document.getElementById('vistaBlog').hidden = v !== 'blog';
   document.getElementById('trufa').hidden = v === 'blog'; // Trufa aún no sabe del blog
   document.getElementById('sub').hidden = v !== 'guia';
@@ -843,9 +831,8 @@ document.getElementById('vistas').addEventListener('click', (e) => {
 
 (function(){
   let inicial = 'guia';
-  try{ const g = localStorage.getItem('panelVista'); if(g === 'youtube' || g === 'shorts' || g === 'blog') inicial = g; }catch{}
+  try{ const g = localStorage.getItem('panelVista'); if(g === 'youtube' || g === 'blog') inicial = g; }catch{}
   if(location.hash === '#youtube') inicial = 'youtube';
-  if(location.hash === '#shorts') inicial = 'shorts';
   if(location.hash === '#blog') inicial = 'blog';
   if(location.hash === '#guia') inicial = 'guia';
   mostrarVista(inicial);

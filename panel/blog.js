@@ -31,7 +31,7 @@
 
   function nombre(ruta) {
     if (ruta === '/') return 'La portada';
-    if (ruta === '/blog') return 'La lista de entradas';
+    if (ruta === '/blog') return 'Página con todos los artículos';
     if (titulos && titulos[ruta]) return titulos[ruta];
     const s = ruta.split('/').pop().replace(/-/g, ' ');
     return s.charAt(0).toUpperCase() + s.slice(1);

@@ -1,7 +1,7 @@
 /* Navegación por secciones y botón de subir. Solo ayuda a moverse: no lee ni cambia datos. */
 (function () {
   'use strict';
-  var IDS = ['vistaGuia', 'vistaBlog', 'vistaYoutube', 'vistaShorts'];
+  var IDS = ['vistaGuia', 'vistaBlog', 'vistaYoutube'];
   var vistas = document.getElementById('vistas');
   if (!vistas) return;
 

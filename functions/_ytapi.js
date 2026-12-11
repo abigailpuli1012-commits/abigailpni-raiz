@@ -15,6 +15,7 @@ const LARGO = 180; // segundos: lo que dura más es un vídeo largo
 const CADA = 6 * 60 * 60 * 1000; // un ciclo completo, como mucho cada seis horas
 const MINIMO_FORZAR = 15 * 60 * 1000; // y a mano, como mucho cada quince minutos
 const BLOQUEO = 90 * 1000;
+const CADUCA_CICLO = 48 * 60 * 60 * 1000;
 const LLAMADAS = 44; // tope por visita (Cloudflare gratis deja 50, contando también la base de datos)
 const MAX_INFORMES = 3; // informes de alcance por visita
 
@@ -425,6 +426,8 @@ export async function avanzarYoutube(env, opciones = {}) {
   if (est.bloqueo && Date.parse(est.bloqueo) > ahora) return { ok: true, motivo: 'ya hay otra visita trabajando' };
   let cola = analizar(est.cola, []);
   let ciclo = est.ciclo;
+  // No se pierde nada: los informes ya leídos quedan apuntados y se sigue desde ahí.
+  if (cola.length && ciclo && ahora - Date.parse(ciclo) > CADUCA_CICLO) cola = [];
   if (!cola.length) {
     const hace = est.ultimo ? ahora - Date.parse(est.ultimo) : Infinity;
     if (hace < (opciones.forzar ? MINIMO_FORZAR : CADA)) {

@@ -12,6 +12,8 @@
 //   2. Un tope de visitas por IP y minuto.
 //   3. Un tope de combinaciones nuevas al día, para que nadie hinche la tabla.
 
+import { avanzarYoutube } from '../_ytapi.js';
+
 const SITIOS = ['web', 'test'];
 // Solo se admiten estas palabras: nunca se guarda la dirección de la que viene.
 const PROCEDENCIAS = ['directo', 'google', 'buscador', 'youtube', 'instagram', 'facebook',
@@ -59,7 +61,7 @@ async function llena(db, tabla, dia) {
   return !!r && r.n >= FILAS_POR_DIA * 2;
 }
 
-async function contar(request, env) {
+async function contar(request, env, waitUntil) {
   const url = new URL(request.url);
   const nada = new Response(null, {
     status: 204,
@@ -72,6 +74,10 @@ async function contar(request, env) {
   const db = env.PANEL;
   const ip = request.headers.get('cf-connecting-ip') || 'desconocida';
   if (await demasiadas(db, ip)) return nada;
+
+  // De paso, sin hacer esperar a nadie, se traen datos de YouTube si toca (como mucho
+  // un ciclo cada seis horas). Así la pestaña no depende de que Abby abra el panel.
+  if (waitUntil) waitUntil(avanzarYoutube(env).catch(() => {}));
 
   const sitio = SITIOS.includes(url.searchParams.get('s')) ? url.searchParams.get('s') : 'web';
   const ruta = limpiar(url.searchParams.get('r'), 120) || '/';
@@ -127,8 +133,8 @@ async function contar(request, env) {
   return nada;
 }
 
-export const onRequestGet = ({ request, env }) => contar(request, env);
-export const onRequestPost = ({ request, env }) => contar(request, env);
+export const onRequestGet = ({ request, env, waitUntil }) => contar(request, env, waitUntil);
+export const onRequestPost = ({ request, env, waitUntil }) => contar(request, env, waitUntil);
 
 export const onRequestOptions = () =>
   new Response(null, {

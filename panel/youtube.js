@@ -37,23 +37,6 @@
         <div class="vistazo" id="ytVistazo"></div>
 
         <details open>
-          <summary>🎯 Qué hacer esta semana <span class="flecha">▾</span></summary>
-          <div class="cuerpo">
-            <p class="nota">Las conclusiones de todo lo de abajo, <b>ordenadas por lo que más mueve el número</b>. Cada una dice qué hacer y por qué.</p>
-            <div class="yt-acciones" id="ytAcciones"></div>
-            <p class="yt-nada" id="ytNada" hidden></p>
-          </div>
-        </details>
-
-        <details open>
-          <summary>🧠 El veredicto: qué va bien y qué falla <span class="flecha">▾</span></summary>
-          <div class="cuerpo">
-            <p class="nota">Se escribe solo, con unas reglas fijas: tema frente a lo que reparte YouTube, arranque, final y miniatura. <b>Con la certeza al lado</b>, porque son pocos vídeos.</p>
-            <div class="yt-grupos" id="ytVeredicto"></div>
-          </div>
-        </details>
-
-        <details open>
           <summary>🚦 Un semáforo por vídeo <span class="flecha">▾</span></summary>
           <div class="cuerpo">
             <p class="nota">Cuatro preguntas por vídeo: <b>¿lo reparte YouTube?</b> (impresiones la primera semana), <b>¿te eligen?</b> (clics en «sugeridos», la gente que no te conoce), <b>¿se quedan al minuto?</b> y <b>¿llegan al final?</b> (las dos, frente a vídeos de su misma duración).</p>
@@ -251,25 +234,6 @@
   function pintarVistazo() {
     el('ytVistazo').innerHTML = (P.vistazo || []).map((g, i) =>
       `<div class="grande ${'abc'[i % 3]}"><div class="icono">${esc(g.icono)}</div><p class="rotulo">${esc(g.rotulo)}</p><p class="cifra">${esc(g.cifra)}</p><p class="pie">${esc(g.pie)}</p></div>`
-    ).join('');
-  }
-
-  function pintarAcciones() {
-    el('ytAcciones').innerHTML = (P.acciones || []).map((a, i) =>
-      `<div class="yt-accion"><div class="yt-n">${i + 1}</div><div><p class="yt-t">${esc(a.icono)} ${esc(a.titulo)}</p><p class="yt-q">${esc(a.que)}</p>
-        <p class="yt-p"><b>Por qué:</b> ${esc(a.porque)}</p>
-        <div class="yt-etq"><span>impacto ${esc(a.impacto)}</span><span>esfuerzo ${esc(a.esfuerzo)}</span><span>certeza ${esc(a.certeza)}</span></div></div></div>`
-    ).join('') || vacio('Ahora mismo no hay nada urgente que tocar.');
-    const n = el('ytNada');
-    if (P.noTocar) { n.innerHTML = '<b>🚫 Mejor no tocar:</b> ' + esc(P.noTocar); n.hidden = false; } else { n.hidden = true; }
-  }
-
-  function pintarVeredicto() {
-    el('ytVeredicto').innerHTML = (P.veredicto || []).map((g) =>
-      `<div class="yt-grupo ${esc(g.clase)}"><h3>${esc(g.icono)} ${esc(g.titulo)}</h3>` +
-      (g.items.length
-        ? `<ul>${g.items.map((i) => `<li>${esc(i.t)}<span class="yt-cert">certeza ${esc(i.c)}</span></li>`).join('')}</ul>`
-        : '<p class="yt-vacio-g">Nada por ahora.</p>') + '</div>'
     ).join('');
   }
 
@@ -500,7 +464,7 @@
   function pintar() {
     if (!P || !construido) return;
     if (!ocultos) ocultos = new Set(P.ocultosInicio || []);
-    pintarVistazo(); pintarAcciones(); pintarVeredicto(); pintarSemaforo();
+    pintarVistazo(); pintarSemaforo();
     pintarChips(); dibujarRet(); pintarRel(); pintarFila80(); pintarDia(); pintarOrigen();
     pintarTiras(); pintarMiniaturas(); pintarPaquetes(); pintarAud(); pintarAvisos(); pintarTraductores();
   }
