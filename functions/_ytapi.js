@@ -29,7 +29,7 @@ const PERMISO_CADUCADO = 'El permiso de Google ha caducado: hay que volver a dar
 
 // Cuánto cuesta cada tarea en llamadas (a Google y a la base de datos), para no pasarse en una visita.
 // «inf» (un informe de alcance) pesa más porque hay que trocear su CSV: así caben dos por visita.
-const COSTE = { lista: 10, totales: 3, v: 5, canal: 4, cortos: 9, informes: 12, inf: 18 };
+const COSTE = { lista: 10, totales: 3, v: 6, canal: 4, cortos: 9, informes: 12, inf: 18 };
 const INICIO_CORTOS = '2026-01-01'; // los Shorts se miran desde aquí (los largos, desde el giro)
 
 /* ---------- utilidades ---------- */
@@ -293,15 +293,17 @@ async function tareaTotales(c, t) {
 
 async function tareaVideo(c, t) {
   const base = { ids: 'channel==MINE', startDate: masDias(t.pub, -1), endDate: ayer(), filters: 'video==' + t.id };
-  const [ret, fue, sus] = await Promise.all([
+  const [ret, fue, sus, dias] = await Promise.all([
     json(c, A, { ...base, dimensions: 'elapsedVideoTimeRatio', metrics: 'audienceWatchRatio,relativeRetentionPerformance' }),
     json(c, A, { ...base, dimensions: 'insightTrafficSourceType', metrics: 'views,estimatedMinutesWatched,averageViewDuration', sort: '-views' }),
     json(c, A, { ...base, dimensions: 'subscribedStatus', metrics: 'views,averageViewDuration' }),
+    json(c, A, { ...base, dimensions: 'day', metrics: 'views', sort: 'day' }),
   ]);
   await guardar(c, 'v:' + t.id, {
     ret: ret.rows || [],
     fue: (fue.rows || []).map((f) => [f[0], f[1], f[3]]),
     sus: (sus.rows || []).map((f) => [f[0], f[1], f[2]]),
+    dias: (dias.rows || []).map((f) => [f[0], f[1]]),
   });
 }
 

@@ -39,9 +39,9 @@
         <details open>
           <summary>🚦 Un semáforo por vídeo <span class="flecha">▾</span></summary>
           <div class="cuerpo">
-            <p class="nota">Cuatro preguntas por vídeo: <b>¿lo reparte YouTube?</b> (impresiones la primera semana), <b>¿te eligen?</b> (clics en «sugeridos», la gente que no te conoce), <b>¿se quedan al minuto?</b> y <b>¿llegan al final?</b> (las dos, frente a vídeos de su misma duración).</p>
+            <p class="nota">Cada vídeo frente a <b>tus otros vídeos a la misma edad</b>. Verde: mejor que lo habitual tuyo. Gris: como siempre. Naranja: por debajo.</p>
             <div id="ytSemaforo"></div>
-            <p class="yt-chico">Umbrales propuestos: reparto, 1.500 y 500 impresiones; clics, 3 % y 1,5 %; minuto y final, 0,5 y 0,35 sobre la mediana de YouTube.</p>
+            <p class="yt-chico">«Como siempre» es hasta un 15 % por encima o por debajo de lo habitual. YouTube entrega los datos con 2 o 3 días de retraso.</p>
             ${trad('semaforo')}
           </div>
         </details>
@@ -241,17 +241,22 @@
     const luz = (l, nombre, texto, ayuda) =>
       `<div class="yt-luz ${esc(l.c)}"${ayuda ? ` title="${esc(ayuda)}"` : ''}><i></i><b>${nombre}</b> ${esc(texto)} <em>${esc(l.t)}</em></div>`;
     el('ytSemaforo').innerHTML = V().map((v) => {
-      const t1 = v.semana1 == null ? '—' : v.semana1Completa ? `${nf(v.semana1)} la 1.ª semana` : `${nf(v.semana1)} en ${Math.max(v.dias, 0)} días`;
-      const t2 = v.ctrSug == null ? '—' : dec(v.ctrSug, 1) + ' %';
-      const t3 = v.ret60 == null ? '—' : Math.round(v.ret60) + ' % siguen';
-      const t4 = v.r90 == null ? '—' : Math.round(v.r90) + ' % llegan';
+      const n0 = (x) => (x == null ? '—' : nf(x));
+      const t0 = v.visitasEdad == null ? '' : `${n0(v.visitasEdad)} en ${v.edad} días`;
+      const t1 = v.repartoEdad == null ? '' : `${n0(v.repartoEdad)} impresiones`;
+      const t2 = v.ctr == null ? '' : dec(v.ctr, 1) + ' %';
+      const t3 = v.ret60 == null ? '' : Math.round(v.ret60) + ' % siguen';
+      const t4 = v.r90 == null ? '' : Math.round(v.r90) + ' % llegan';
+      const hab = (x, f) => (x == null ? '' : `Lo habitual tuyo: ${f(x)}`);
+      const pc = (x) => dec(x, 0) + ' %';
       const meta = [v.fecha, v.vistas ? `${nf(v.vistas)} vistas` : (v.dias <= 0 ? 'sin datos aún' : '0 vistas'), v.publico].filter(Boolean).join(' · ');
       return `<div class="yt-video">${foto(v)}<div><p class="yt-tit">${esc(v.titulo)}</p><p class="yt-meta">${esc(meta)}</p>
         <div class="yt-luces">
-          ${luz(v.luzReparto, 'Reparto', t1, 'Lo que YouTube enseña tu miniatura en la primera semana. No mide interés.')}
-          ${luz(v.luzEleccion, 'Te eligen', t2, 'Clics en sugeridos: gente que no te conoce.')}
-          ${luz(v.luzMinuto, 'Al minuto', t3, v.rel60 == null ? '' : `Frente a vídeos de su duración: ${dec(v.rel60, 2)} (0,5 es la mediana)`)}
-          ${luz(v.luzFinal, 'El final', t4, v.rel90 == null ? '' : `Hacia el 90 % del vídeo, frente a los de su duración: ${dec(v.rel90, 2)} (0,5 es la mediana)`)}
+          ${luz(v.luzVisitas, 'Visitas', t0, hab(v.baseVisitas, n0))}
+          ${luz(v.luzReparto, 'Reparto', t1, hab(v.baseReparto, n0))}
+          ${luz(v.luzEleccion, 'Te eligen', t2, hab(v.baseCtr, (x) => dec(x, 1) + ' %'))}
+          ${luz(v.luzMinuto, 'Al minuto', t3, hab(v.baseMinuto, pc))}
+          ${luz(v.luzFinal, 'El final', t4, hab(v.baseFinal, pc))}
         </div></div></div>`;
     }).join('') || vacio('Todavía no hay vídeos largos publicados.');
   }

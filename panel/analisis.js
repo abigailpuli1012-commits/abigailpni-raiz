@@ -208,7 +208,7 @@ export function construirPanel(e) {
   const ahora = e.ahora || new Date().toISOString();
   const hoy = solo(ahora);
   const datosHasta = e.canal?.hasta || masDias(hoy, -3);
-  const todos = (e.videos || []).slice();
+  const todos = [...new Map((e.videos || []).map((v) => [v.id, v])).values()];
   const publicos = todos.filter((v) => v.privacidad === 'public').sort((a, b) => b.publicado.localeCompare(a.publicado));
   const privados = todos.filter((v) => v.privacidad !== 'public').sort((a, b) => b.publicado.localeCompare(a.publicado));
 
@@ -248,7 +248,7 @@ export function construirPanel(e) {
       impr: al?.impr ?? null, ctr: al?.ctr ?? null, semana1: al?.semana1 ?? null, semana1Completa: !!al?.semana1Completa,
       ctrSug: sug && sug.impr >= 1 ? sug.ctr : null, imprSug: sug?.impr ?? 0,
       alcanceOrigen: al?.origen || null,
-      _al: al, _c: c,
+      _al: al, _c: c, _dias: a.dias || null,
     };
     if (c) {
       Object.assign(o, {
@@ -315,24 +315,50 @@ export function construirPanel(e) {
     });
   }
 
-  /* --- el semáforo --- */
+  /* --- el semáforo: cada vídeo frente a TUS otros vídeos, no frente a YouTube entero --- */
   const luz = (c, t) => ({ c, t });
+  const mediana = (xs) => {
+    const o = [...xs].sort((a, b) => a - b);
+    const m = Math.floor(o.length / 2);
+    return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
+  };
+  // Verde: mejor que lo habitual tuyo. Gris: como siempre. Naranja: por debajo. Con menos de tres
+  // vídeos con los que comparar no se dice nada.
+  const frente = (mio, otros) => {
+    const xs = otros.filter((x) => x != null);
+    if (mio == null || xs.length < 3) return { luz: luz('g', 'Sin dato'), base: null };
+    const base = mediana(xs);
+    const r = base > 0 ? mio / base : 1;
+    return { luz: r >= 1.15 ? luz('v', 'Mejor') : r >= 0.85 ? luz('g', 'Como siempre') : luz('a', 'Por debajo'), base };
+  };
+  // Visitas e impresiones se comparan a la misma edad: lo que cada vídeo llevaba en sus primeros n días.
+  const visitasEn = (v, n) => {
+    if (!v._dias || v.dias < n) return null;
+    const corte = masDias(v.pub, n);
+    return v._dias.reduce((s, f) => (f[0] < corte ? s + f[1] : s), 0);
+  };
+  const repartoEn = (v, n) => {
+    const serie = v._al?.dias;
+    return serie && serie.length >= n ? serie.slice(0, n).reduce((s, x) => s + x, 0) : null;
+  };
   for (const v of V) {
-    // Reparto
-    if (v.dias < 7) v.luzReparto = luz('g', 'Pronto');
-    else if (v.semana1 == null) v.luzReparto = luz('g', 'Sin dato');
-    else if (v.semana1 >= REPARTO_BIEN) v.luzReparto = luz('v', 'Bien');
-    else if (v.semana1 >= REPARTO_REGULAR) v.luzReparto = luz('a', 'Regular');
-    else v.luzReparto = luz('r', 'Poco');
-    // Te eligen
-    if (v.ctrSug == null || v.imprSug < MIN_IMPR_CTR) v.luzEleccion = luz('g', 'Sin dato');
-    else if (v.ctrSug >= CTR_BIEN) v.luzEleccion = luz('v', 'Bien');
-    else if (v.ctrSug >= CTR_REGULAR) v.luzEleccion = luz('a', 'Regular');
-    else v.luzEleccion = luz('r', 'Flojo');
-    // Al minuto y al final (frente a vídeos de su duración)
-    const porRel = (x) => (v.vistas < 25 ? luz('g', 'Poca muestra') : x == null ? luz('g', 'Sin dato') : x >= REL_BIEN ? luz('v', 'Bien') : x >= REL_REGULAR ? luz('a', 'Regular') : luz('r', 'Flojo'));
-    v.luzMinuto = v._c ? porRel(v.rel60) : luz('g', 'Sin dato');
-    v.luzFinal = v._c ? porRel(v.rel90) : luz('g', 'Sin dato');
+    const resto = V.filter((x) => x !== v);
+    const n = Math.min(v.dias, 28);
+    v.edad = n;
+    v.visitasEdad = n >= 3 ? visitasEn(v, n) : null;
+    v.repartoEdad = n >= 3 ? repartoEn(v, n) : null;
+    const vis = frente(v.visitasEdad, n >= 3 ? resto.map((x) => visitasEn(x, n)) : []);
+    const rep = frente(v.repartoEdad, n >= 3 ? resto.map((x) => repartoEn(x, n)) : []);
+    const cli = frente((v.impr || 0) >= MIN_IMPR_CTR ? v.ctr : null, resto.map((x) => ((x.impr || 0) >= MIN_IMPR_CTR ? x.ctr : null)));
+    const conGente = (x, k) => (x.vistas >= 25 ? x[k] ?? null : null);
+    const min = frente(conGente(v, 'ret60'), resto.map((x) => conGente(x, 'ret60')));
+    const fin = frente(conGente(v, 'r90'), resto.map((x) => conGente(x, 'r90')));
+    const pronto = n < 3 ? luz('g', 'Pronto') : null;
+    v.luzVisitas = pronto || vis.luz; v.baseVisitas = vis.base;
+    v.luzReparto = pronto || rep.luz; v.baseReparto = rep.base;
+    v.luzEleccion = cli.luz; v.baseCtr = cli.base;
+    v.luzMinuto = min.luz; v.baseMinuto = min.base;
+    v.luzFinal = fin.luz; v.baseFinal = fin.base;
   }
 
   /* --- el público en general --- */
@@ -688,8 +714,8 @@ export function construirPanel(e) {
   /* --- las frases de «qué significa» y «qué hago» --- */
   const trad = {};
   trad.semaforo = {
-    sig: 'Son cuatro preguntas distintas. «Reparto» lo decide YouTube y no mide interés. «Te eligen» es si la gente que no te conoce hace clic. «Al minuto» y «El final» comparan tu vídeo con los de su misma duración (dato oficial de YouTube): 0,5 es la mediana.',
-    hago: 'Poco reparto y buenos clics: paciencia o más vídeos del mismo tema. Mucho reparto y pocos clics: cambia miniatura o título. Buenos clics y mal minuto: cambia el arranque. Buen minuto y mal final: revisa el cierre.',
+    sig: 'Cada vídeo se compara con tus otros vídeos, no con todo YouTube. Visitas y reparto, a la misma edad: un vídeo de 4 días contra lo que los demás llevaban a los 4 días. «Lo habitual» es el vídeo de en medio de los tuyos.',
+    hago: 'Manda «Visitas». Si va bien, no toques nada. Si va por debajo, mira «Te eligen» (miniatura y título) y después «Al minuto» (el arranque).',
   };
   trad.curvas = {
     sig: 'Al principio siempre se va mucha gente; es normal. Lo que importa es la forma: una caída fuerte seguida de una línea casi plana quiere decir que el contenido retiene a quien se queda.' +
