@@ -351,9 +351,9 @@ export function construirPanel(e) {
     const pronto = n < 3 ? luz('g', 'Pronto') : null;
     v.luzVisitas = pronto || vis.luz; v.baseVisitas = vis.base;
     v.luzReparto = pronto || rep.luz; v.baseReparto = rep.base;
-    v.luzEleccion = cli.luz; v.baseCtr = cli.base;
-    v.luzMinuto = min.luz; v.baseMinuto = min.base;
-    v.luzFinal = fin.luz; v.baseFinal = fin.base;
+    v.luzEleccion = pronto || cli.luz; v.baseCtr = cli.base;
+    v.luzMinuto = pronto || min.luz; v.baseMinuto = min.base;
+    v.luzFinal = pronto || fin.luz; v.baseFinal = fin.base;
   }
 
   /* --- el público en general --- */
