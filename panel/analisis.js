@@ -317,11 +317,6 @@ export function construirPanel(e) {
 
   /* --- el semáforo: cada vídeo frente a TUS otros vídeos, no frente a YouTube entero --- */
   const luz = (c, t) => ({ c, t });
-  const mediana = (xs) => {
-    const o = [...xs].sort((a, b) => a - b);
-    const m = Math.floor(o.length / 2);
-    return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
-  };
   // Verde: mejor que lo habitual tuyo. Gris: como siempre. Naranja: por debajo. Con menos de tres
   // vídeos con los que comparar no se dice nada.
   const frente = (mio, otros) => {
