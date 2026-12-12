@@ -396,12 +396,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .res-pista blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--marfil)}
 .res-pista cite{font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado)}
 .res-nota{font-size:13px;line-height:1.5;color:var(--gris);margin:14px 0 0}
-.res-audio{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:16px;padding:0;background:none;border:0;cursor:pointer;color:var(--marfil);font-size:14px;width:100%;text-align:left}
-.res-audio i{flex:0 0 44px;height:44px;border:1px solid var(--dorado);border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--dorado)}
-.res-audio span{flex:1}
-.res-audio b{display:block;height:2px;margin-top:8px;background:rgba(182,164,122,.25)}
-.res-audio b u{display:block;height:2px;width:0;background:var(--dorado)}
-.res-audio:focus-visible{outline:2px solid var(--dorado);outline-offset:4px}
+.res-audio{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--marfil);font:14px system-ui,sans-serif}
+.res-audio button{flex:0 0 44px;height:44px;border-radius:50%;background:none;cursor:pointer;padding:0;color:var(--dorado);border:1px solid var(--dorado);font-size:14px}
+.res-audio button.res-atras{border-color:transparent;font-size:13px}
+.res-ctl{flex:1;min-width:0}
+.res-ctl input{display:block;width:100%;height:28px;margin:2px 0 0;accent-color:var(--dorado);cursor:pointer}
+.res-audio button:focus-visible,.res-ctl input:focus-visible{outline:2px solid var(--dorado);outline-offset:2px}
 @media (min-width:700px){.res-pista li{flex-basis:420px}}
 @media (hover:hover) and (min-width:700px){.res-flechas{display:flex}}
 @media (prefers-reduced-motion:reduce){.res-pista{scroll-behavior:auto}}
@@ -559,21 +559,28 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
         </div>
       </div>
       <ul class="res-pista" tabindex="0" aria-label="Reseñas de la guía">
-          <li><blockquote>«Me ha dado mucha tranquilidad. Es muy clara, sin tecnicismos, y las metáforas hacen que entiendas cosas que antes te sonaban a chino. Me ha ayudado a dejar de rayarme con la comida y a entenderme mejor.»</blockquote><div><cite>Esther B.</cite><button type="button" class="res-audio" data-src="/audio/resenas/esther.mp3" aria-pressed="false" aria-label="Escuchar el audio de Esther B."><i aria-hidden="true">▶</i><span>Escuchar su audio · 1:20<b><u></u></b></span></button></div></li>
-          <li><blockquote>«Me ha dado muchísima claridad: el cerebro y el sistema nervioso también intervienen en la digestión. Explica cosas que para mí eran súper complicadas de forma que las entiendes aunque no sepas de química.»</blockquote><div><cite>Carmen F.</cite><button type="button" class="res-audio" data-src="/audio/resenas/carmen.mp3" aria-pressed="false" aria-label="Escuchar el audio de Carmen F."><i aria-hidden="true">▶</i><span>Escuchar su audio · 1:30<b><u></u></b></span></button></div></li>
-          <li><blockquote>«Me ha aclarado muchos conceptos que nunca entendí. Te da una visión más amplia que solo la alimentación. La recomiendo como punto de partida.»</blockquote><div><cite>Jose P.</cite><button type="button" class="res-audio" data-src="/audio/resenas/jose.mp3" aria-pressed="false" aria-label="Escuchar el audio de Jose P."><i aria-hidden="true">▶</i><span>Escuchar su audio · 1:36<b><u></u></b></span></button></div></li>
-          <li><blockquote>«He visto que llevaba tiempo mirando solo el plato: cuenta mucho el estado en el que llegas. No te da una lista de alimentos prohibidos, te da el porqué, y eso me ha dejado más tranquilo.»</blockquote><div><cite>Antonio R.</cite><button type="button" class="res-audio" data-src="/audio/resenas/antonio.mp3" aria-pressed="false" aria-label="Escuchar el audio de Antonio R."><i aria-hidden="true">▶</i><span>Escuchar su audio · 1:06<b><u></u></b></span></button></div></li>
+          <li><blockquote>«Me ha dado mucha tranquilidad. Es muy clara, sin tecnicismos, y las metáforas hacen que entiendas cosas que antes te sonaban a chino. Me ha ayudado a dejar de rayarme con la comida y a entenderme mejor.»</blockquote><div><cite>Esther B.</cite><div class="res-audio" data-src="/audio/resenas/esther.mp3"><button type="button" class="res-play" aria-pressed="false" aria-label="Escuchar el audio de Esther B.">▶</button><div class="res-ctl"><span class="res-t">Escuchar su audio · 1:20</span><input type="range" min="0" max="80" value="0" step="1" aria-label="Avanzar o retroceder el audio de Esther B."></div><button type="button" class="res-atras" aria-label="Retroceder 10 segundos">↺10</button></div></div></li>
+          <li><blockquote>«Me ha dado muchísima claridad: el cerebro y el sistema nervioso también intervienen en la digestión. Explica cosas que para mí eran súper complicadas de forma que las entiendes aunque no sepas de química.»</blockquote><div><cite>Carmen F.</cite><div class="res-audio" data-src="/audio/resenas/carmen.mp3"><button type="button" class="res-play" aria-pressed="false" aria-label="Escuchar el audio de Carmen F.">▶</button><div class="res-ctl"><span class="res-t">Escuchar su audio · 1:30</span><input type="range" min="0" max="90" value="0" step="1" aria-label="Avanzar o retroceder el audio de Carmen F."></div><button type="button" class="res-atras" aria-label="Retroceder 10 segundos">↺10</button></div></div></li>
+          <li><blockquote>«Me ha aclarado muchos conceptos que nunca entendí. Te da una visión más amplia que solo la alimentación. La recomiendo como punto de partida.»</blockquote><div><cite>Jose P.</cite><div class="res-audio" data-src="/audio/resenas/jose.mp3"><button type="button" class="res-play" aria-pressed="false" aria-label="Escuchar el audio de Jose P.">▶</button><div class="res-ctl"><span class="res-t">Escuchar su audio · 1:36</span><input type="range" min="0" max="96" value="0" step="1" aria-label="Avanzar o retroceder el audio de Jose P."></div><button type="button" class="res-atras" aria-label="Retroceder 10 segundos">↺10</button></div></div></li>
+          <li><blockquote>«He visto que llevaba tiempo mirando solo el plato: cuenta mucho el estado en el que llegas. No te da una lista de alimentos prohibidos, te da el porqué, y eso me ha dejado más tranquilo.»</blockquote><div><cite>Antonio R.</cite><div class="res-audio" data-src="/audio/resenas/antonio.mp3"><button type="button" class="res-play" aria-pressed="false" aria-label="Escuchar el audio de Antonio R.">▶</button><div class="res-ctl"><span class="res-t">Escuchar su audio · 1:06</span><input type="range" min="0" max="66" value="0" step="1" aria-label="Avanzar o retroceder el audio de Antonio R."></div><button type="button" class="res-atras" aria-label="Retroceder 10 segundos">↺10</button></div></div></li>
       </ul>
       <p class="res-nota">Opiniones de personas que han leído la guía, con su voz y con su permiso. El texto resume cada audio. Cada experiencia es personal.</p>
     </div>
     <script>
     (function(){var r=document.querySelector('.resenas'),p=r.querySelector('.res-pista'),b=r.querySelectorAll('button');
     var actual=null;
-    function pinta(x,on){x.querySelector('i').textContent=on?'❚❚':'▶';x.setAttribute('aria-pressed',on)}
-    r.querySelectorAll('.res-audio').forEach(function(x){var a=new Audio();a.preload='none';a.src=x.dataset.src;
-    a.addEventListener('pause',function(){pinta(x,false)});a.addEventListener('play',function(){pinta(x,true)});
-    a.addEventListener('timeupdate',function(){x.querySelector('u').style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'});
-    x.addEventListener('click',function(){if(!a.paused){a.pause();return}if(actual&&actual!==a)actual.pause();actual=a;a.play()})});
+    function mmss(n){n=Math.floor(n);return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+    r.querySelectorAll('.res-audio').forEach(function(x){var a=new Audio(),play=x.querySelector('.res-play'),barra=x.querySelector('input'),t=x.querySelector('.res-t'),total=+barra.max;
+    a.preload='none';a.src=x.dataset.src;
+    function pinta(){var on=!a.paused;play.textContent=on?'❚❚':'▶';play.setAttribute('aria-pressed',on)}
+    function marca(n){barra.value=n;t.textContent=mmss(n)+' / '+mmss(total);barra.setAttribute('aria-valuetext',t.textContent)}
+    function ve(n){n=Math.max(0,Math.min(total,n));if(a.readyState===0){a.preload='auto';a.load()}a.currentTime=n;marca(n)}
+    a.addEventListener('pause',pinta);a.addEventListener('play',pinta);
+    a.addEventListener('timeupdate',function(){if(!a.seeking)marca(a.currentTime)});
+    a.addEventListener('ended',function(){a.currentTime=0;marca(0)});
+    play.addEventListener('click',function(){if(!a.paused){a.pause();return}if(actual&&actual!==a)actual.pause();actual=a;a.play()});
+    barra.addEventListener('input',function(){ve(+barra.value)});
+    x.querySelector('.res-atras').addEventListener('click',function(){ve(a.currentTime-10)})});
     function e(){b[0].disabled=p.scrollLeft<4;b[1].disabled=p.scrollLeft>p.scrollWidth-p.clientWidth-4}
     b.forEach(function(x){x.addEventListener('click',function(){p.scrollBy({left:x.dataset.d*(p.firstElementChild.offsetWidth+18)})})});
     p.addEventListener('scroll',e,{passive:true});addEventListener('resize',e);e()})();
