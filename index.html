@@ -180,6 +180,22 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 #quien .firma{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--dorado);margin:22px 0 0}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Soberanía Digestiva","url":"https://abigailpni.com/","logo":"https://abigailpni.com/img/abby.jpg","sameAs":["https://www.youtube.com/channel/UCYFF4WUtkMjpO7Ies0NKfrg"]},{"@type":"WebSite","name":"Soberanía Digestiva","url":"https://abigailpni.com/","inLanguage":"es-ES"}]}</script>
+<style id="resenas-css">
+.resenas{margin-top:64px;border-top:1px solid rgba(182,164,122,.35);padding-top:40px}
+.res-cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.res-cab .rotulo{margin:0}
+.res-flechas{display:none;gap:10px}
+.res-flechas button{width:46px;height:46px;border-radius:50%;border:1px solid var(--dorado);background:none;color:var(--marfil);font:22px var(--serif);cursor:pointer}
+.res-flechas button:disabled{opacity:.3;cursor:default}
+.res-pista{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0;padding:0 0 14px;list-style:none;scrollbar-width:none}
+.res-pista li{flex:0 0 86%;scroll-snap-align:start;background:var(--petroleo);border-radius:var(--r);padding:28px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.res-pista blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--marfil)}
+.res-pista cite{font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado)}
+.res-nota{font-size:13px;line-height:1.5;color:var(--gris);margin:14px 0 0}
+@media (min-width:700px){.res-pista li{flex-basis:420px}}
+@media (hover:hover) and (min-width:700px){.res-flechas{display:flex}}
+@media (prefers-reduced-motion:reduce){.res-pista{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
@@ -254,6 +270,29 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
         <a class="boton" href="https://abigailpni.com/guia/">Ver la guía</a>
       </div>
     </div>
+    <!--RESENAS-->
+    <div class="resenas" role="region" aria-labelledby="res-titulo">
+      <div class="res-cab">
+        <p class="rotulo" id="res-titulo">Quien ya la ha leído</p>
+        <div class="res-flechas">
+          <button type="button" data-d="-1" aria-label="Reseña anterior">‹</button>
+          <button type="button" data-d="1" aria-label="Reseña siguiente">›</button>
+        </div>
+      </div>
+      <ul class="res-pista" tabindex="0" aria-label="Reseñas de la guía">
+          <li><blockquote>«Me ha dado mucha tranquilidad. Es muy clara, sin tecnicismos, y las metáforas hacen que entiendas cosas que antes te sonaban a chino. Me ha ayudado a dejar de rayarme con la comida y a entenderme mejor.»</blockquote><cite>Esther B.</cite></li>
+          <li><blockquote>«Me ha dado muchísima claridad: el cerebro y el sistema nervioso también intervienen en la digestión. Explica cosas que para mí eran súper complicadas de forma que las entiendes aunque no sepas de química.»</blockquote><cite>Carmen F.</cite></li>
+          <li><blockquote>«Me ha aclarado muchos conceptos que nunca entendí. Te da una visión más amplia que solo la alimentación. La recomiendo como punto de partida.»</blockquote><cite>Jose P.</cite></li>
+      </ul>
+      <p class="res-nota">Audios de personas que han leído la guía, transcritos y resumidos, publicados con su permiso. Cada experiencia es personal.</p>
+    </div>
+    <script>
+    (function(){var r=document.querySelector('.resenas'),p=r.querySelector('.res-pista'),b=r.querySelectorAll('button');
+    function e(){b[0].disabled=p.scrollLeft<4;b[1].disabled=p.scrollLeft>p.scrollWidth-p.clientWidth-4}
+    b.forEach(function(x){x.addEventListener('click',function(){p.scrollBy({left:x.dataset.d*(p.firstElementChild.offsetWidth+18)})})});
+    p.addEventListener('scroll',e,{passive:true});addEventListener('resize',e);e()})();
+    </script>
+    <!--/RESENAS-->
   </div>
 </section>
 
