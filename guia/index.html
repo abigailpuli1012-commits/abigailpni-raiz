@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La guía — Soberanía Digestiva</title>
+<meta name="description" content="El mapa de tu sistema digestivo imprevisible: lo esencial para entender tu sistema digestivo, ordenado y simplificado en 40 páginas.">
+<link rel="canonical" href="https://abigailpni.com/guia/">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/miel-guia-movil-500w.webp 500w, /img/miel-guia-movil.webp 768w" imagesizes="100vw" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/miel-guia-700w.webp 700w, /img/miel-guia.webp 1313w" imagesizes="100vw" media="(min-width:900px)" fetchpriority="high">
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url('../fuentes/cormorant-garamond-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url('../fuentes/cormorant-garamond-500.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -30,9 +34,8 @@ body{background:var(--petroleo);color:var(--marfil);font-family:var(--serif);
   opacity:.38;pointer-events:none;
   animation:acerca 18s ease-in-out infinite alternate}
 @keyframes acerca{from{transform:scale(1)}to{transform:scale(1.07)}}
-@media (min-width:900px){#s01 .foto.alta{display:none}}
-@media (max-width:899px){#s01 .foto.ancha{display:none}
-  #s01 .foto.alta{object-position:center 55%}}
+@media (max-width:899px){#s01 .foto{object-position:center 55%}}
+picture{display:contents}
 #s01 .velo{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(3,37,50,.55) 0%,rgba(3,37,50,.42) 18%,rgba(3,37,50,.78) 40%,rgba(3,37,50,.72) 58%,rgba(3,37,50,.5) 75%,rgba(3,37,50,.82) 92%,var(--petroleo) 100%)}
 #s01 .dicho{font-style:italic;font-size:17px;color:var(--dorado);margin:0 0 26px}
@@ -227,7 +230,7 @@ body{background:var(--petroleo);color:var(--marfil);font-family:var(--serif);
 #s05 h2{font-weight:400;font-size:clamp(27px,7.2vw,34px);line-height:1.16;
   letter-spacing:-.016em;margin:0;max-width:20ch}
 #s05 .fila{margin-top:28px}
-#s05 .foto{display:block;width:100%;max-width:300px;aspect-ratio:4/5;border-radius:10px;
+#s05 .foto{display:block;width:100%;height:auto;max-width:300px;aspect-ratio:4/5;border-radius:10px;
   object-fit:cover;object-position:center 22%}
 #s05 .intro{margin:24px 0 0;font-size:clamp(20px,5.4vw,24px);line-height:1.34}
 #s05 details{margin-top:20px}
@@ -417,8 +420,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 
 <!-- ===== 1 · PORTADA ===== -->
 <section id="s01">
-  <img class="foto ancha" src="../img/miel-guia.jpg" alt="">
-  <img class="foto alta" src="../img/miel-guia-movil.jpg" alt="">
+  <picture>
+    <source media="(min-width:900px)" type="image/webp" srcset="/img/miel-guia-700w.webp 700w, /img/miel-guia.webp 1313w" sizes="100vw" width="1313" height="733">
+    <source media="(min-width:900px)" srcset="/img/miel-guia.jpg" width="1313" height="733">
+    <source type="image/webp" srcset="/img/miel-guia-movil-500w.webp 500w, /img/miel-guia-movil.webp 768w" sizes="100vw">
+    <img class="foto" src="/img/miel-guia-movil.jpg" alt="" width="768" height="1376" fetchpriority="high">
+  </picture>
   <div class="velo"></div>
 
   <p class="dicho up">«No tienes nada.»</p>
@@ -498,7 +505,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
       <div class="hoja hoja-2"></div>
       <div class="hoja hoja-3"></div>
       <div class="pag pag-portada">
-        <img src="../img/portada-guia.jpg" alt="Portada de la guía">
+        <picture><source type="image/webp" srcset="/img/portada-guia-500w.webp 500w, /img/portada-guia-1000w.webp 1000w" sizes="min(78vw, 360px)"><img src="/img/portada-guia.jpg" alt="Portada de la guía" width="2583" height="3872" loading="lazy" decoding="async"></picture>
       </div>
     </div>
   </div>
@@ -522,7 +529,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
   <div class="video up">
     <p class="kick">Te lo cuento en vídeo</p>
     <button class="marco" type="button" aria-label="Ver el vídeo">
-      <img src="../img/presentacion-guia.jpg" alt="">
+      <picture><source type="image/webp" srcset="/img/presentacion-guia-640w.webp 640w, /img/presentacion-guia.webp 1280w" sizes="(min-width:760px) 760px, 100vw"><img src="/img/presentacion-guia.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
       <span class="play"></span>
     </button>
   </div>
@@ -533,7 +540,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
  <div class="env">
   <h2 class="up">¿Quién está detrás de esta guía?</h2>
   <div class="fila">
-    <img class="foto up" src="../img/abby.jpg" alt="Abby">
+    <picture><source type="image/webp" srcset="/img/abby-450w.webp 450w, /img/abby.webp 900w" sizes="300px"><img class="foto up" src="/img/abby.jpg" alt="Abby" width="900" height="1200" loading="lazy" decoding="async"></picture>
     <div>
       <p class="intro up">Soy Abby, y durante años mi barriga fue encogiendo mi vida sin que yo entendiera por qué.</p>
       <details class="up">
